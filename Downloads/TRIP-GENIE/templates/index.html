@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TripGenie AI | Plan your next journey</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<nav class="nav">
+  <a class="brand" href="/"><span class="brand-icon">✦</span> TripGenie <span>AI</span></a>
+  <div class="nav-links">
+    <a href="#chatbot" class="nav-link">AI Chatbot</a>
+    <a href="#agency" class="nav-link">Travel Agency</a>
+    <a href="#planner" class="nav-link">Trip Planner</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">YOUR PERSONAL AI TRAVEL COMPANION</span>
+    <h1>Less planning.<br><em>More exploring.</em></h1>
+    <p>Build a thoughtful trip plan around your destination, budget and interests with TripGenie AI.</p>
+    <a class="primary-link" href="#planner">Create my trip <span>→</span></a>
+    <div class="hero-note">✦ Personalized ideas · Day-wise itinerary · Budget overview</div>
+  </div>
+  <div class="hero-art">
+    <div class="sun"></div>
+    <div class="art-card">
+      <div class="art-label">NEXT ADVENTURE</div>
+      <div class="art-title">Somewhere<br>beautiful.</div>
+      <div class="art-bottom">Your journey starts here ↗</div>
+    </div>
+    <div class="floating-tag">✈ Plan smarter</div>
+  </div>
+</section>
+
+<main class="main-content" id="planner">
+  <div class="section-heading">
+    <span class="eyebrow">LET'S GET YOU THERE</span>
+    <h2>Plan your perfect getaway</h2>
+    <p>Tell us a little about the trip you have in mind.</p>
+  </div>
+
+  {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+
+  <form class="planner-form" action="{{ url_for('trips.plan_trip') }}" method="POST">
+    <div class="form-grid">
+      <div class="field">
+        <label for="source">Starting city</label>
+        <input id="source" name="source" placeholder="e.g. Bengaluru">
+      </div>
+      <div class="field">
+        <label for="destination">Where do you want to go? *</label>
+        <input id="destination" name="destination" placeholder="e.g. Ooty" required>
+      </div>
+      <div class="field">
+        <label for="start_date">Start date</label>
+        <input id="start_date" name="start_date" type="date">
+      </div>
+      <div class="field">
+        <label for="end_date">End date</label>
+        <input id="end_date" name="end_date" type="date">
+      </div>
+      <div class="field">
+        <label for="days">Trip duration (days) *</label>
+        <input id="days" name="days" type="number" min="1" max="14" value="3" required>
+      </div>
+      <div class="field">
+        <label for="travellers">Number of travellers</label>
+        <input id="travellers" name="travellers" type="number" min="1" max="20" value="2">
+      </div>
+      <div class="field">
+        <label for="budget">Total budget *</label>
+        <input id="budget" name="budget" type="number" min="1" step="0.01" placeholder="e.g. 15000" required>
+      </div>
+      <div class="field">
+        <label for="currency">Currency</label>
+        <select id="currency" name="currency">
+          <option value="INR">INR (₹)</option>
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label>What do you enjoy? <span class="muted">(choose any)</span></label>
+        <div class="chips">
+          {% for interest in ["Nature","Adventure","History","Food","Shopping","Culture","Beaches","Photography"] %}
+          <label class="chip"><input type="checkbox" name="interests" value="{{ interest }}"><span>{{ interest }}</span></label>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="field full">
+        <label for="travel_style">Travel style</label>
+        <select id="travel_style" name="travel_style">
+          <option>Balanced</option><option>Budget-friendly</option><option>Relaxed</option><option>Adventure-focused</option><option>Comfort</option>
+        </select>
+      </div>
+    </div>
+    <button class="submit-btn" type="submit">Generate my travel plan <span>✦</span></button>
+    <p class="form-footnote">TripGenie creates suggestions only. It does not make bookings.</p>
+  </form>
+
+  
+  <section class="feature-section" id="chatbot">
+    <div class="feature-intro">
+      <span class="eyebrow">YOUR AI TRAVEL ASSISTANT</span>
+      <h2>Ask. Explore. Travel smarter.</h2>
+      <p>Chat with TripGenie about destinations, tourist attractions, hotels, transport, travel budgets and personalized trip ideas.</p>
+    </div>
+    <div class="content-card home-chat-card">
+      <div class="chat-heading"><div class="assistant-avatar">✦</div><div><h3>TripGenie Assistant</h3><span class="online-label">Travel planning support</span></div></div>
+      <div class="suggestion-prompts">
+        <button type="button" class="prompt-chip" data-prompt="Suggest a 3-day trip from Coimbatore under ₹10,000.">3-day budget trip</button>
+        <button type="button" class="prompt-chip" data-prompt="What are the best tourist places to visit in Ooty?">Places to visit</button>
+        <button type="button" class="prompt-chip" data-prompt="Compare train, bus and cab options for a trip from Coimbatore to Ooty.">Transport options</button>
+        <button type="button" class="prompt-chip" data-prompt="Suggest hotel options and a budget breakdown for a family trip to Kodaikanal.">Hotels and budget</button>
+      </div>
+      <div id="chat-messages" class="chat-messages" aria-live="polite">
+        <div class="chat-bubble assistant-bubble">Hello! I'm TripGenie. Where would you like to travel? Tell me your starting city, budget or interests, and I'll help you plan.</div>
+      </div>
+      <form id="chat-form" class="chat-row">
+        <input id="chat-input" aria-label="Ask TripGenie" placeholder="Ask about destinations, hotels, transport or budget..." maxlength="4000" required>
+        <button id="chat-send" type="submit">Send</button>
+      </form>
+      <p class="small-note">AI suggestions only. Live prices, schedules and availability must be checked with providers.</p>
+    </div>
+  </section>
+
+  <section class="feature-section agency-section" id="agency">
+    <div class="feature-intro">
+      <span class="eyebrow">TRIPGENIE TRAVEL AGENCY</span>
+      <h2>Find a trip that fits you.</h2>
+      <p>Explore example tour packages and get guidance on stays, flights, trains, cabs and local travel.</p>
+    </div>
+    <div class="package-grid">
+      <article class="package-card">
+        <div class="package-art package-hills"><span>HILLS & NATURE</span></div>
+        <div class="package-body"><h3>Ooty & Coonoor Escape</h3><p>Tea gardens, scenic viewpoints and a relaxed hill-station experience.</p><div class="package-meta"><span>2 nights · 3 days</span><strong>From ₹6,500*</strong></div><button type="button" class="package-ask" data-prompt="Create a detailed Ooty and Coonoor tour package for 2 nights and 3 days. Include hotel types, transport choices, sightseeing and an estimated budget in INR.">View package details →</button></div>
+      </article>
+      <article class="package-card">
+        <div class="package-art package-lake"><span>LAKES & RELAXATION</span></div>
+        <div class="package-body"><h3>Kodaikanal Getaway</h3><p>Lake views, forest walks, viewpoints and time to unwind.</p><div class="package-meta"><span>2 nights · 3 days</span><strong>From ₹7,000*</strong></div><button type="button" class="package-ask" data-prompt="Create a Kodaikanal tour package for 2 nights and 3 days. Suggest accommodation, sightseeing, transport and estimated costs in INR.">View package details →</button></div>
+      </article>
+      <article class="package-card">
+        <div class="package-art package-city"><span>CULTURE & HERITAGE</span></div>
+        <div class="package-body"><h3>Mysuru Discovery</h3><p>Palaces, gardens, local food and cultural attractions.</p><div class="package-meta"><span>2 nights · 3 days</span><strong>From ₹8,000*</strong></div><button type="button" class="package-ask" data-prompt="Create a Mysuru 2-night, 3-day travel package. Include attractions, hotel suggestions, train or bus options and a sample budget in INR.">View package details →</button></div>
+      </article>
+    </div>
+    <div class="agency-services">
+      <div><span class="service-icon">⌂</span><h3>Hotels & stays</h3><p>Get accommodation suggestions by area, comfort level and budget.</p></div>
+      <div><span class="service-icon">✈</span><h3>Flights & trains</h3><p>Understand route options and where to check current schedules and fares.</p></div>
+      <div><span class="service-icon">↗</span><h3>Cabs & local travel</h3><p>Compare local transport choices and plan transfers and sightseeing.</p></div>
+      <div><span class="service-icon">₹</span><h3>Package estimates</h3><p>See indicative cost breakdowns for stays, travel, food and activities.</p></div>
+    </div>
+    <p class="agency-disclaimer">*The displayed package prices are illustrative starting estimates, not live quotes or confirmed offers. Final costs depend on travel dates, departure city, group size, provider and availability. TripGenie does not process bookings or payments.</p>
+  </section>
+
+  <section class="how-section">
+    <div><span class="step-no">01</span><h3>Share your preferences</h3><p>Choose your destination, budget and interests.</p></div>
+    <div><span class="step-no">02</span><h3>Let the agents plan</h3><p>TripGenie prepares your itinerary and estimates.</p></div>
+    <div><span class="step-no">03</span><h3>Explore your plan</h3><p>Review your day-wise ideas and travel notes.</p></div>
+  </section>
+</main>
+
+<footer>TripGenie AI · Travel inspiration, thoughtfully planned.</footer>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>

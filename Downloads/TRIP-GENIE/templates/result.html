@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Trip | TripGenie AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+<nav class="nav"><a class="brand" href="/"><span class="brand-icon">✦</span> TripGenie <span>AI</span></a><a href="/" class="nav-link">← Plan another trip</a></nav>
+<main class="result-wrap">
+  <div class="result-hero">
+    <span class="eyebrow">YOUR TRIPGENIE PLAN · #{{ trip_id }}</span>
+    <h1>{{ plan.trip_title or "Your trip plan" }}</h1>
+    <p>{{ plan.overview }}</p>
+    <div class="tag-row">
+      <span>⌖ {{ details.destination }}</span>
+      <span>◷ {{ details.days }} days</span>
+      <span>♙ {{ details.travellers }} traveller(s)</span>
+      <span>◎ {{ details.budget }} {{ details.currency }}</span>
+    </div>
+    {% if plan.mode == "gemini" %}<span class="status-pill">✦ Gemini AI generated</span>{% else %}<span class="status-pill muted-pill">Sample plan · Gemini unavailable</span>{% endif %}
+  </div>
+
+  <div class="result-grid">
+    <section class="content-card itinerary-card">
+      <div class="card-heading"><div><span class="eyebrow">YOUR JOURNEY</span><h2>Day-by-day itinerary</h2></div></div>
+      {% for day in plan.itinerary %}
+      <article class="day-card">
+        <div class="day-number">DAY {{ day.day }}</div>
+        <h3>{{ day.title }}</h3>
+        <div class="activity"><b>☀ Morning</b><p>{{ day.morning }}</p></div>
+        <div class="activity"><b>◉ Afternoon</b><p>{{ day.afternoon }}</p></div>
+        <div class="activity"><b>☾ Evening</b><p>{{ day.evening }}</p></div>
+        {% if day.estimated_cost is defined %}<div class="day-cost">Suggested daily allocation: {{ day.estimated_cost }} {{ details.currency }}</div>{% endif %}
+      </article>
+      {% else %}
+      <p>No itinerary days were returned. Please try generating the plan again.</p>
+      {% endfor %}
+    </section>
+
+    <aside class="side-column">
+      <section class="content-card">
+        <span class="eyebrow">LIVE WEATHER SNAPSHOT</span><h2>Weather in {{ details.destination }}</h2>
+        {% if weather.available %}
+          <div class="weather-temp">{{ weather.temperature_c }}°C</div>
+          <p class="muted">{{ weather.location }}</p>
+          <div class="weather-stats">
+            <span>Feels like <b>{{ weather.feels_like_c }}°C</b></span>
+            <span>Humidity <b>{{ weather.humidity_percent }}%</b></span>
+            <span>Wind <b>{{ weather.wind_kmh }} km/h</b></span>
+          </div>
+          <p class="small-note">Current conditions and a short forecast snapshot, not a forecast for all trip dates.</p>
+          {% if weather.forecast_dates %}
+          <div class="forecast-list">
+            {% for date in weather.forecast_dates %}
+            <div><span>{{ date }}</span><b>{{ weather.min_c[loop.index0] }}° / {{ weather.max_c[loop.index0] }}°C</b><small>Rain chance: {{ weather.rain_probability[loop.index0] }}%</small></div>
+            {% endfor %}
+          </div>
+          {% endif %}
+        {% else %}<p class="muted">{{ weather.message }}</p>{% endif %}
+      </section>
+
+      <section class="content-card">
+        <span class="eyebrow">BUDGET OVERVIEW</span><h2>Estimated allocation</h2>
+        {% if plan.budget_breakdown %}
+          {% for name, amount in plan.budget_breakdown.items() %}
+          <div class="budget-line"><span>{{ name|replace("_"," ")|title }}</span><b>{{ amount }} {{ details.currency }}</b></div>
+          {% endfor %}
+        {% else %}<p>Budget breakdown is unavailable.</p>{% endif %}
+        <p class="small-note">AI estimates only. Actual costs vary by dates, providers and availability.</p>
+      </section>
+
+      {% if location %}
+      <section class="content-card"><span class="eyebrow">DESTINATION MAP</span><h2>{{ location.name }}</h2><div id="map" data-lat="{{ location.latitude }}" data-lon="{{ location.longitude }}"></div><p class="small-note">Map location is approximate.</p></section>
+      {% endif %}
+    </aside>
+  </div>
+
+  <div class="result-grid lower-grid">
+    <section class="content-card">
+      <span class="eyebrow">TRAVEL SMART</span><h2>Local tips</h2>
+      <ul class="tip-list">{% for tip in plan.local_tips or [] %}<li>{{ tip }}</li>{% endfor %}</ul>
+    </section>
+    <section class="content-card">
+      <span class="eyebrow">DON'T FORGET</span><h2>Packing tips</h2>
+      <ul class="tip-list">{% for tip in plan.packing_tips or [] %}<li>{{ tip }}</li>{% endfor %}</ul>
+    </section>
+  </div>
+
+  <section class="content-card chat-card">
+    <span class="eyebrow">ASK TRIPGENIE</span><h2>Have a travel question?</h2>
+    <p class="muted">Ask for general destination or planning guidance.</p>
+    <div class="chat-row"><input id="chat-input" placeholder="e.g. What should I pack for this trip?"><button id="chat-send">Ask</button></div>
+    <div id="chat-response" class="chat-response" aria-live="polite"></div>
+  </section>
+  <p class="disclaimer">{{ plan.disclaimer }} Always verify travel advisories, entry requirements, local conditions, opening hours and prices with official sources.</p>
+</main>
+<footer>TripGenie AI · Your journey, your way.</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>

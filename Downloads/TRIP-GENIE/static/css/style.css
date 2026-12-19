@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--ink:#182b27;--muted:#71817a;--green:#245b49;--mint:#e8f0e9;--paper:#f7f8f3;--line:#e4e9e1;--orange:#e6a36c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;line-height:1.6}
+.nav{height:72px;padding:0 max(5vw,24px);display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--line)}
+.brand{text-decoration:none;color:var(--ink);font-weight:700;font-size:22px;letter-spacing:-.8px}.brand span:last-child{color:var(--green)}.brand-icon{color:var(--orange);margin-right:6px}.nav-link{color:var(--green);text-decoration:none;font-weight:600}
+.hero{min-height:440px;padding:70px max(8vw,28px);display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;background:#eaf0e8}
+.eyebrow{font-size:10px;letter-spacing:2px;font-weight:700;color:#638070}.hero h1,.result-hero h1{font:600 clamp(42px,6vw,68px)/1.08 'Playfair Display',Georgia,serif;letter-spacing:-1.5px;margin:16px 0}.hero h1 em{color:var(--green);font-weight:500}.hero-copy>p{max-width:510px;color:#5e7168;font-size:17px}.primary-link,.submit-btn{display:inline-flex;gap:28px;align-items:center;background:var(--green);color:#fff;border:0;border-radius:5px;padding:14px 20px;text-decoration:none;font-weight:700;margin-top:16px;cursor:pointer}.hero-note{font-size:12px;color:#63766c;margin-top:24px}
+.hero-art{height:290px;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#c7d9ce,#8fae9b);border-radius:48% 48% 10px 10px;overflow:visible}.sun{position:absolute;width:130px;height:130px;border-radius:50%;background:#f2d3a7;top:25px;right:55px}.art-card{position:relative;background:#f8f5eb;width:235px;height:205px;padding:24px;box-shadow:0 15px 40px #294d3a33;transform:rotate(-4deg);display:flex;flex-direction:column;justify-content:space-between}.art-label{font-size:9px;letter-spacing:2px;color:#71817a}.art-title{font:600 34px/1.1 'Playfair Display',serif}.art-bottom{font-size:11px;color:var(--green)}.floating-tag{position:absolute;bottom:25px;right:-15px;background:#fff;padding:10px 16px;border-radius:30px;box-shadow:0 5px 20px #0001;font-size:12px;font-weight:700}
+.main-content{max-width:1000px;margin:70px auto;padding:0 24px}.section-heading{text-align:center;margin-bottom:30px}.section-heading h2,.content-card h2{font:600 32px 'Playfair Display',Georgia,serif;margin:7px 0}.section-heading p,.muted{color:var(--muted)}.planner-form,.content-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:30px;box-shadow:0 8px 28px #243d2d08}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:700}.field input,.field select,.chat-row input{width:100%;border:1px solid #dce4dc;border-radius:5px;padding:12px 13px;font:14px 'DM Sans',sans-serif;background:#fff;color:var(--ink)}.field input:focus,.field select:focus,.chat-row input:focus{outline:2px solid #a9c5b4;border-color:var(--green)}.chips{display:flex;gap:9px;flex-wrap:wrap}.chip input{position:absolute;opacity:0}.chip span{display:inline-block;border:1px solid #dce4dc;padding:8px 13px;border-radius:30px;font-size:12px;cursor:pointer}.chip input:checked+span{background:var(--mint);border-color:var(--green);color:var(--green)}.muted{font-weight:400}.submit-btn{width:100%;justify-content:center;margin-top:26px;font-size:15px}.form-footnote,.small-note{font-size:11px;color:var(--muted);text-align:center}.how-section{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin:55px 0}.how-section>div{border-top:1px solid #ccd8ce;padding-top:17px}.step-no{color:#9aaa9d;font-size:12px}.how-section h3{font:600 20px 'Playfair Display',serif;margin:8px 0}.how-section p{font-size:13px;color:var(--muted);margin:0}.alert{padding:12px 16px;background:#fff0ed;color:#a13c2d;border-radius:6px;margin-bottom:16px}
+footer{text-align:center;padding:24px;color:#87938c;font-size:12px;border-top:1px solid var(--line);background:#fff}
+.result-wrap{max-width:1120px;margin:40px auto;padding:0 24px}.result-hero{padding:38px;background:#eaf0e8;border-radius:10px;margin-bottom:25px}.result-hero h1{font-size:44px;margin:8px 0}.result-hero>p{max-width:700px;color:#607269}.tag-row{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.tag-row span,.status-pill{background:#fff;border:1px solid #dce5dc;border-radius:30px;padding:7px 12px;font-size:12px}.status-pill{display:inline-block;background:#dcebe0;color:var(--green);font-weight:700}.muted-pill{background:#fff2df;color:#865d2e;border-color:#f0dfc4}
+.result-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:22px;align-items:start}.content-card{padding:24px;margin-bottom:20px}.card-heading{margin-bottom:20px}.content-card h2{font-size:25px}.day-card{border-top:1px solid var(--line);padding:22px 0}.day-number{font-size:10px;letter-spacing:2px;color:#8b9c90;font-weight:700}.day-card h3{font:600 22px 'Playfair Display',serif;margin:5px 0 15px}.activity{padding:10px 13px;margin:8px 0;background:#f7f9f5;border-radius:5px}.activity b{font-size:12px;color:var(--green)}.activity p{font-size:13px;color:#5e6e65;margin:4px 0 0}.day-cost{font-size:11px;color:#75847a;margin-top:10px}.weather-temp{font:600 46px 'Playfair Display',serif;color:var(--green);margin-top:10px}.weather-stats{display:grid;gap:7px;margin-top:16px;font-size:12px}.weather-stats span,.budget-line{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:9px 0;font-size:12px}.forecast-list>div{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:9px 0;border-bottom:1px solid var(--line);font-size:11px}.forecast-list small{grid-column:1/-1;color:var(--muted)}.budget-line b{text-align:right}#map{height:220px;border-radius:7px;margin-top:12px}.tip-list{padding-left:19px;color:#596b60;font-size:13px}.tip-list li{margin:9px 0}.lower-grid{grid-template-columns:1fr 1fr;gap:22px}.chat-row{display:flex;gap:9px;margin-top:15px}.chat-row button{border:0;background:var(--green);color:#fff;border-radius:5px;padding:0 20px;cursor:pointer}.chat-response{white-space:pre-wrap;background:#f5f8f4;border-radius:6px;padding:12px;margin-top:12px;font-size:13px;display:none}.disclaimer{font-size:11px;color:#78867e;line-height:1.6;margin:20px 0 40px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:50px 25px}.hero-art{max-width:440px;width:100%;margin:auto}.form-grid,.result-grid,.lower-grid,.how-section{grid-template-columns:1fr}.result-hero{padding:25px}.result-hero h1{font-size:34px}.planner-form{padding:20px}.nav{height:62px}}
+
+
+/* AI chatbot and travel agency */
+.nav-links{display:flex;gap:24px;align-items:center}
+.feature-section{max-width:1100px;margin:75px auto;padding:0 24px}
+.feature-intro{text-align:center;max-width:650px;margin:0 auto 28px}
+.feature-intro h2{font:600 36px 'Playfair Display',Georgia,serif;margin:8px 0}
+.feature-intro p{color:var(--muted);margin:0}
+.home-chat-card{max-width:850px;margin:0 auto;padding:25px}
+.chat-heading{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.assistant-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--green);font-size:22px}
+.chat-heading h3{margin:0;font-size:15px}.online-label{font-size:11px;color:var(--muted)}
+.suggestion-prompts{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.prompt-chip{background:#fff;border:1px solid #dce4dc;color:var(--green);border-radius:20px;padding:8px 12px;font:12px 'DM Sans',sans-serif;cursor:pointer}
+.prompt-chip:hover,.package-ask:hover{background:var(--mint)}
+.chat-messages{height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:12px;background:#f7f9f5;border-radius:7px}
+.chat-bubble{max-width:85%;padding:11px 14px;border-radius:12px;font-size:13px;white-space:pre-wrap;line-height:1.55}
+.assistant-bubble{align-self:flex-start;background:#fff;border:1px solid var(--line)}
+.user-bubble{align-self:flex-end;background:var(--green);color:#fff}
+.chat-row{display:flex;gap:9px;margin-top:14px}
+.chat-row input{flex:1;min-width:0}
+.chat-row button{border:0;background:var(--green);color:#fff;border-radius:5px;padding:0 20px;cursor:pointer;font-weight:700}
+.chat-row button:disabled{opacity:.6;cursor:wait}
+.agency-section{margin-top:85px}
+.package-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.package-card{background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden;box-shadow:0 8px 28px #243d2d08}
+.package-art{height:145px;display:flex;align-items:flex-end;padding:16px;color:#fff;font-size:10px;font-weight:700;letter-spacing:2px}
+.package-hills{background:linear-gradient(155deg,#789a83,#294c3b)}
+.package-lake{background:linear-gradient(145deg,#9cb8b1,#416e68)}
+.package-city{background:linear-gradient(145deg,#c5a77f,#6e5943)}
+.package-body{padding:18px}.package-body h3{font:600 21px 'Playfair Display',serif;margin:0 0 7px}
+.package-body p{font-size:12px;color:var(--muted);min-height:42px;margin:0 0 14px}
+.package-meta{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:12px;font-size:11px}
+.package-meta strong{color:var(--green)}
+.package-ask{width:100%;border:1px solid #d5e0d6;background:#f8faf7;color:var(--green);padding:10px;margin-top:14px;border-radius:5px;font-weight:700;cursor:pointer}
+.agency-services{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:25px}
+.agency-services>div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:17px}
+.service-icon{font-size:21px;color:var(--green)}
+.agency-services h3{font:600 17px 'Playfair Display',serif;margin:8px 0 5px}
+.agency-services p{font-size:11px;color:var(--muted);margin:0}
+.agency-disclaimer{font-size:11px;color:var(--muted);margin-top:16px}
+@media(max-width:760px){.nav-links{gap:10px}.nav-link{font-size:11px}.package-grid{grid-template-columns:1fr}.agency-services{grid-template-columns:1fr 1fr}.feature-intro h2{font-size:29px}.home-chat-card{padding:16px}.chat-bubble{max-width:95%}}
